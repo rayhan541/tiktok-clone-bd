@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>টিকটক বাংলাদেশ - TikTok Clone</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #000;
+            color: #fff;
+            overflow-x: hidden;
+        }
+        
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 100;
+            background-color: rgba(0, 0, 0, 0.9);
+            border-bottom: 1px solid #333;
+        }
+        
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            color: #ff0050;
+        }
+        
+        .video-feed {
+            margin-top: 70px;
+            padding-bottom: 80px;
+        }
+        
+        .video-card {
+            position: relative;
+            height: 85vh;
+            margin-bottom: 20px;
+            background-color: #111;
+        }
+        
+        .video-player {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .video-info {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 20px;
+            background: linear-gradient(transparent, rgba(0,0,0,0.7));
+        }
+        
+        .video-username {
+            font-weight: bold;
+            font-size: 18px;
+            margin-bottom: 5px;
+        }
+        
+        .video-caption {
+            margin: 10px 0;
+        }
+        
+        .video-stats {
+            display: flex;
+            gap: 20px;
+            color: #aaa;
+            font-size: 14px;
+        }
+        
+        .video-actions {
+            position: absolute;
+            right: 20px;
+            bottom: 100px;
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+        
+        .action-btn {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            color: white;
+            background: none;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .action-btn i {
+            font-size: 28px;
+            margin-bottom: 5px;
+            background-color: rgba(0,0,0,0.5);
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+        }
+        
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background-color: #000;
+            display: flex;
+            justify-content: space-around;
+            padding: 15px 0;
+            border-top: 1px solid #333;
+            z-index: 100;
+        }
+        
+        .nav-btn {
+            color: white;
+            font-size: 24px;
+            background: none;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .nav-btn.active {
+            color: #ff0050;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <div class="header">
+        <div class="logo">টিকটক <span style="color: #00f2ea;">বাংলাদেশ</span></div>
+        <div>@rayha</div>
+    </div>
+    
+    <!-- Video Feed -->
+    <div class="video-feed" id="videoFeed">
+        <!-- Videos will load here -->
+        <div class="video-card">
+            <video class="video-player" autoplay muted loop playsinline>
+                <source src="https://assets.mixkit.co/videos/preview/mixkit-waves-in-the-water-1164-large.mp4" type="video/mp4">
+            </video>
+            <div class="video-info">
+                <div class="video-username">@bangladesh_travel</div>
+                <div class="video-caption">বাংলাদেশের প্রাকৃতিক সৌন্দর্য 🌊 #bangladesh #nature</div>
+                <div class="video-stats">
+                    <span><i class="fas fa-heart"></i> 1.2K</span>
+                    <span><i class="fas fa-comment"></i> 45</span>
+                    <span><i class="fas fa-share"></i> 120</span>
+                </div>
+            </div>
+            <div class="video-actions">
+                <button class="action-btn">
+                    <i class="fas fa-heart"></i>
+                    <span>1.2K</span>
+                </button>
+                <button class="action-btn">
+                    <i class="fas fa-comment"></i>
+                    <span>45</span>
+                </button>
+                <button class="action-btn">
+                    <i class="fas fa-share"></i>
+                    <span>Share</span>
+                </button>
+            </div>
+        </div>
+        
+        <div class="video-card">
+            <video class="video-player" autoplay muted loop playsinline>
+                <source src="https://assets.mixkit.co/videos/preview/mixkit-going-down-a-curved-highway-34500-large.mp4" type="video/mp4">
+            </video>
+            <div class="video-info">
+                <div class="video-username">@explorer_bd</div>
+                <div class="video-caption">সিলেটের পাহাড়ি রাস্তা 🏞️ #sylhet #travel</div>
+                <div class="video-stats">
+                    <span><i class="fas fa-heart"></i> 890</span>
+                    <span><i class="fas fa-comment"></i> 23</span>
+                    <span><i class="fas fa-share"></i> 56</span>
+                </div>
+            </div>
+            <div class="video-actions">
+                <button class="action-btn">
+                    <i class="fas fa-heart"></i>
+                    <span>890</span>
+                </button>
+                <button class="action-btn">
+                    <i class="fas fa-comment"></i>
+                    <span>23</span>
+                </button>
+                <button class="action-btn">
+                    <i class="fas fa-share"></i>
+                    <span>Share</span>
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Bottom Navigation -->
+    <div class="bottom-nav">
+        <button class="nav-btn active">
+            <i class="fas fa-home"></i>
+        </button>
+        <button class="nav-btn">
+            <i class="fas fa-search"></i>
+        </button>
+        <button class="nav-btn">
+            <i class="fas fa-plus-square"></i>
+        </button>
+        <button class="nav-btn">
+            <i class="fas fa-user"></i>
+        </button>
+    </div>
+    
+    <script>
+        // Simple interactivity
+        document.addEventListener('DOMContentLoaded', function() {
+            // Like buttons
+            document.querySelectorAll('.action-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    if (this.querySelector('.fa-heart')) {
+                        const heart = this.querySelector('.fa-heart');
+                        const count = this.querySelector('span');
+                        
+                        if (heart.style.color === 'rgb(255, 0, 80)') {
+                            heart.style.color = 'white';
+                            let num = parseInt(count.textContent);
+                            if (!isNaN(num)) count.textContent = num - 1;
+                        } else {
+                            heart.style.color = '#ff0050';
+                            let num = parseInt(count.textContent);
+                            if (!isNaN(num)) count.textContent = num + 1;
+                        }
+                    }
+                });
+            });
+            
+            // Navigation
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    // Simple navigation logic
+                    if (this.querySelector('.fa-plus-square')) {
+                        alert('Upload feature - GitHub releases-এ ভিডিও আপলোড করুন');
+                    }
+                });
+            });
+            
+            // Auto-play videos when visible
+            const videos = document.querySelectorAll('.video-player');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.play();
+                    } else {
+                        entry.target.pause();
+                    }
+                });
+            }, { threshold: 0.5 });
+            
+            videos.forEach(video => observer.observe(video));
+            
+            console.log('টিকটক বাংলাদেশ অ্যাপ লোড হয়েছে!');
+            console.log('GitHub Pages URL: https://rayha.github.io/tiktok-clone-bd');
+        });
+    </script>
+</body>
+</html>
